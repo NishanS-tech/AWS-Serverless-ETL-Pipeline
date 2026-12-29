@@ -16,7 +16,6 @@ This project gave me practical experience working with AWS serverless services, 
 
 Amazon S3 (Raw Data) → Amazon EventBridge → AWS Lambda → Amazon S3 (Processed Data) → Amazon SNS (Email Notification)
 
-![AWS ETL Architecture](architecture/etl-architecture.png)
 
 ## AWS Services Used
 
@@ -142,75 +141,57 @@ AWS-Serverless-ETL-Pipeline/
 
 Shows the uploaded employee CSV file inside the raw data folder.
 
-![Raw S3 Bucket](screenshots/01-raw-s3-bucket.png)
-
 ### 2. EventBridge Configuration
 
 Shows the configured EventBridge rule responsible for detecting S3 object creation events and invoking Lambda.
-
-![EventBridge Rule](screenshots/02-eventbridge-rule.png)
 
 ### 3. AWS Lambda Function
 
 Shows the Python Lambda function responsible for extracting, transforming, and loading CSV data.
 
-![Lambda Function](screenshots/03-lambda-function.png)
-
 ### 4. IAM Permissions
 
 Shows the permissions configured for the Lambda execution role to interact with the required AWS services.
-
-![IAM Permissions](screenshots/04-iam-permissions.png)
 
 ### 5. Processed Data in Amazon S3
 
 Shows the transformed CSV file successfully uploaded to the processed data bucket.
 
-![Processed S3 Bucket](screenshots/05-processed-s3-bucket.png)
-
 ### 6. CloudWatch Execution Logs
 
 Shows the Lambda execution logs confirming the processing activity.
-
-![CloudWatch Logs](screenshots/06-cloudwatch-logs.png)
 
 ### 7. Amazon SNS Subscription
 
 Shows the SNS topic and confirmed email subscription.
 
-![SNS Subscription](screenshots/07-sns-subscription.png)
-
 ### 8. Automated Email Notification
 
 Shows the email notification received after successful ETL processing.
-
-![SNS Email](screenshots/08-sns-email.png)
 
 ### 9. Processed CSV Output
 
 Shows the final employee dataset after the transformation process.
 
-![CSV Output](screenshots/09-csv-output.png)
-
 ## Sample Input Dataset
 
 The project uses a sample employee dataset containing the following fields:
 
-- ID
-- Name
-- Department
-- Salary
-- City
+- order_id
+-customer_name
+- email,amount
+- amount
+- status
 
 Example:
 
 ```csv
-id,name,department,salary,city
-1,Arun,IT,45000,Coimbatore
-2,Priya,HR,38000,Chennai
-3,Karthik,Finance,52000,Bangalore
-4,Divya,IT,48000,Coimbatore
-5,Rahul,Marketing,42000,Tiruppur
+order_id,customer_name,email,amount,status
+101,Nishan,NISHAN@GMAIL.COM,1500,completed
+102,Arun,ARUN@GMAIL.COM,2500,pending
+103,Priya,PRIYA@GMAIL.COM,3000,completed
+104,Karthik,KARTHIK@GMAIL.COM,1800,completed
+105,Rahul,RAHUL@GMAIL.COM,2000,pending
 ```
 
 ## Key Features
